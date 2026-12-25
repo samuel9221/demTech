@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role { ADMIN EDITOR }
+enum ProductStatus { LIVE BETA COMING_SOON }
+enum MessageType { GENERAL DEMO_REQUEST SUPPORT }
+enum MessageStatus { NEW READ ARCHIVED }
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  summary     String
+  description String
+  features    String[] @default([])
+  icon        String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Product {
+  id          String        @id @default(uuid())
+  name        String
+  slug        String        @unique
+  tagline     String
+  description String
+  features    Json          @default("[]")
+  audience    String?
+  imageUrl    String?
+  screens     Json          @default("[]")
+  status      ProductStatus @default(COMING_SOON)
+  linkUrl     String?
+  order       Int           @default(0)
+  createdAt   DateTime      @default(now())
+  messages    ContactMessage[]
+}
+
+model PortfolioProject {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  clientName  String?
+  summary     String
+  description String
+  category    String   @default("Other")
+  imageUrl    String?
+  thumbUrl    String?
+  linkUrl     String?
+  highlights  String[] @default([])
+  tags        String[] @default([])
+  featured    Boolean  @default(false)
+  placeholder Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model TeamMember {
+  id          String   @id @default(uuid())
+  name        String
+  role        String
+  bio         String
+  photoUrl    String?
+  socialLinks Json?
+  placeholder Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String        @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  type      MessageType   @default(GENERAL)
+  productId String?
+  product   Product?      @relation(fields: [productId], references: [id])
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+}
+
+model SiteSetting {
+  key   String @id
+  value Json
+}
+
+// Phase 2 (not built at launch): BlogPost model

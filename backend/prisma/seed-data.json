@@ -1,0 +1,378 @@
+{
+  "services": [
+    {
+      "title": "Graphics design",
+      "slug": "graphics-design",
+      "icon": "palette",
+      "summary": "Logos, branding, posters, flyers and social media graphics.",
+      "description": "We design the visual side of your school or business: a logo people recognise, and the posters, flyers and graphics that carry it everywhere you show up.",
+      "features": [
+        "Logos and brand identity",
+        "Posters, flyers and banners",
+        "Social media graphics",
+        "Certificates, ID cards and printed materials"
+      ],
+      "order": 0
+    },
+    {
+      "title": "Custom software building",
+      "slug": "custom-software",
+      "icon": "code",
+      "summary": "Web, mobile and business systems built around how you work.",
+      "description": "We build web and mobile software around the way your organisation works, from a simple tool that saves time to a full management system.",
+      "features": [
+        "Websites and web applications",
+        "Mobile apps",
+        "School and business management systems",
+        "Improvements and new features after launch"
+      ],
+      "order": 1
+    },
+    {
+      "title": "System analysis and design",
+      "slug": "system-analysis-design",
+      "icon": "diagram",
+      "summary": "We study your processes and design the right system before any code is written.",
+      "description": "Before anything is built, we study how your organisation works today and design a system that fits. This stops you paying for software that does not solve the real problem.",
+      "features": [
+        "Requirements gathering and process review",
+        "System and database design",
+        "Feasibility and cost advice",
+        "Clear documentation your team can use"
+      ],
+      "order": 2
+    },
+    {
+      "title": "EduTech",
+      "slug": "edutech",
+      "icon": "book",
+      "summary": "Digital tools for teaching and learning, including our GoodSchool platform.",
+      "description": "We help schools and training providers use technology well in the classroom and beyond, from a full learning platform to everyday digital lessons.",
+      "features": [
+        "GoodSchool learning management system",
+        "E-learning setup and digital lesson content",
+        "ICT integration support for schools",
+        "Staff onboarding on digital tools"
+      ],
+      "order": 3
+    },
+    {
+      "title": "Digital content creation",
+      "slug": "digital-content",
+      "icon": "video",
+      "summary": "Social media content, video, and digital learning materials.",
+      "description": "We create the content that fills your channels and classrooms, so your message looks professional and reaches the people it is meant for.",
+      "features": [
+        "Social media content",
+        "Short videos and promotional clips",
+        "Digital learning materials and slides",
+        "Website and brochure writing"
+      ],
+      "order": 4
+    },
+    {
+      "title": "Computer training",
+      "slug": "computer-training",
+      "icon": "school",
+      "summary": "Hands-on courses for individuals, schools and staff teams.",
+      "description": "Practical, hands-on training that people can use the next day at work or in class. We teach beginners and teams at their own pace.",
+      "features": [
+        "Computer basics and office software",
+        "Internet, email and online safety",
+        "Training for school staff and teams",
+        "Introductory programming and design"
+      ],
+      "order": 5
+    },
+    {
+      "title": "Help desk",
+      "slug": "help-desk",
+      "icon": "headset",
+      "summary": "Fast support for software, accounts, networks and everyday IT problems.",
+      "description": "A friendly first call when something is not working. We find the problem, fix it, and explain what happened so it is less likely to return.",
+      "features": [
+        "Software and account support",
+        "Network and Wi-Fi troubleshooting",
+        "Remote or on-site help",
+        "Support plans for organisations"
+      ],
+      "order": 6
+    },
+    {
+      "title": "Repair and maintenance",
+      "slug": "repair-maintenance",
+      "icon": "wrench",
+      "summary": "Laptop, desktop and printer repair, plus scheduled maintenance plans.",
+      "description": "We repair computers and keep them healthy, so your work does not stop when a machine fails.",
+      "features": [
+        "Laptop and desktop repair",
+        "Printer and peripheral repair",
+        "Virus removal and software reinstall",
+        "Scheduled cleaning and maintenance plans"
+      ],
+      "order": 7
+    }
+  ],
+  "products": [
+    {
+      "name": "GoodSchool",
+      "slug": "goodschool",
+      "status": "live",
+      "tagline": "A learning management system for primary and secondary schools.",
+      "description": "GoodSchool is a school management and learning system for primary and secondary schools. Teachers enter marks and take attendance, the system analyses results and produces report cards, and staff, learners and parents each get their own portal.",
+      "audience": "Primary and secondary schools",
+      "linkUrl": "https://goodschool.dementa.space/auth",
+      "features": [
+        {
+          "title": "Marks entry",
+          "text": "Teachers enter marks per subject and exam."
+        },
+        {
+          "title": "Marks analysis",
+          "text": "See class averages, divisions and learners who need attention."
+        },
+        {
+          "title": "Report card generation",
+          "text": "Produce report cards from the marks already entered."
+        },
+        {
+          "title": "Attendance",
+          "text": "Record and review attendance by class."
+        },
+        {
+          "title": "Timetable creation",
+          "text": "Build and share class and teacher timetables."
+        },
+        {
+          "title": "Internal communication",
+          "text": "Staff room, announcements and class chats in one place."
+        },
+        {
+          "title": "Student portal",
+          "text": "Learners see their own results and school information."
+        },
+        {
+          "title": "Parent portal",
+          "text": "Parents follow their child's progress."
+        },
+        {
+          "title": "Teacher portal",
+          "text": "Teachers manage their classes, marks and lessons."
+        },
+        {
+          "title": "School admin portal",
+          "text": "Administrators oversee the whole school."
+        }
+      ],
+      "screens": [
+        {
+          "src": "/images/products/goodschool-dashboard.webp",
+          "alt": "GoodSchool dashboard showing enrolment, attendance and exam progress",
+          "caption": "Dashboard: enrolment, attendance and exams at a glance"
+        },
+        {
+          "src": "/images/products/goodschool-report-studio.webp",
+          "alt": "GoodSchool report card studio with marks by subject and performance analysis",
+          "caption": "Report card studio: marks by subject and performance analysis"
+        },
+        {
+          "src": "/images/products/goodschool-communication.webp",
+          "alt": "GoodSchool communication page with staff room and announcements chats",
+          "caption": "Internal communication for staff and classes"
+        },
+        {
+          "src": "/images/products/goodschool-login.webp",
+          "alt": "GoodSchool sign-in page",
+          "caption": "One sign-in for every portal"
+        }
+      ],
+      "order": 0
+    },
+    {
+      "name": "E-Vote",
+      "slug": "e-vote",
+      "status": "soon",
+      "tagline": "Electronic voting for schools and other organisations.",
+      "description": "E-Vote lets schools and other organisations run elections online. Upload your candidates and voters, then watch the results and analysis update as votes are cast.",
+      "audience": "Schools, clubs, associations and other organisations holding elections",
+      "linkUrl": null,
+      "features": [
+        {
+          "title": "Candidate upload",
+          "text": "Add candidates and the positions they are contesting."
+        },
+        {
+          "title": "Voter upload",
+          "text": "Upload your voter list so only eligible people can vote."
+        },
+        {
+          "title": "Real-time results",
+          "text": "Watch results update as votes come in."
+        },
+        {
+          "title": "Results analysis",
+          "text": "Review turnout and results once voting closes."
+        }
+      ],
+      "screens": [],
+      "order": 1
+    },
+    {
+      "name": "deChat",
+      "slug": "dechat",
+      "status": "live",
+      "tagline": "Messaging, status updates, movies and more in one chat app.",
+      "description": "deChat is a chat app for staying connected. Message friends and groups, share status updates, watch movies and more, all in one place.",
+      "audience": "Anyone who wants to chat, share and watch in one app",
+      "linkUrl": "https://chat.dementa.space",
+      "features": [
+        {
+          "title": "Chats",
+          "text": "Private and group conversations."
+        },
+        {
+          "title": "Status updates",
+          "text": "Share what you are up to with your contacts."
+        },
+        {
+          "title": "Movies",
+          "text": "Browse and watch movies inside the app."
+        },
+        {
+          "title": "Duets",
+          "text": "More ways to connect with friends."
+        }
+      ],
+      "screens": [
+        {
+          "src": "/images/products/dechat-chats.webp",
+          "alt": "deChat chat list with status updates along the top",
+          "caption": "Chats and status updates"
+        },
+        {
+          "src": "/images/products/dechat-menu.webp",
+          "alt": "deChat quick menu with status, new chat, duet, games and movies",
+          "caption": "Quick menu: chats, duets, games and movies"
+        },
+        {
+          "src": "/images/products/dechat-movies.webp",
+          "alt": "deChat movies home with a continue watching row",
+          "caption": "Movies inside the app"
+        }
+      ],
+      "order": 2
+    }
+  ],
+  "projects": [
+    {
+      "title": "Aming Space",
+      "slug": "aming-space",
+      "category": "Web platform",
+      "featured": true,
+      "placeholder": false,
+      "summary": "A platform where photographers, studios and customers do business: bookings, invoices, photo delivery and prints, all under each studio's own brand.",
+      "description": "Aming Space is a workspace for photography businesses. Studios run their bookings, clients, quotations and invoices, deliver photos and share large files, all under their own name, logo and colours, so their clients only ever see the studio.\n\nCustomers can browse studios' work, book a package on a studio's own page and receive their photos in full quality. Studios can also order printed photo books, frames and boards, and hire editors and videographers for a job.",
+      "highlights": [
+        "Bookings and packages that clients choose on the studio's page",
+        "Quotations and invoices, with payments recorded",
+        "A private page for every client",
+        "Photo galleries and full-quality delivery",
+        "Drive for large files, with watermarked proofs that protect the work",
+        "Prints by Aming: photo books, frames and boards",
+        "Editors and vendors who can be hired for a job",
+        "Prices in UGX, KES, RWF, USD and BIF"
+      ],
+      "linkUrl": "https://amingspace.com",
+      "imageUrl": "/images/portfolio/aming-space.webp",
+      "thumbUrl": "/images/portfolio/aming-space-thumb.webp"
+    },
+    {
+      "title": "Project name",
+      "slug": "project-two",
+      "category": "Business system",
+      "featured": false,
+      "placeholder": true,
+      "summary": "A short description of the project goes here.",
+      "description": "PLACEHOLDER",
+      "highlights": [],
+      "linkUrl": null,
+      "imageUrl": null,
+      "thumbUrl": null
+    },
+    {
+      "title": "Project name",
+      "slug": "project-three",
+      "category": "Graphic design",
+      "featured": false,
+      "placeholder": true,
+      "summary": "A short description of the project goes here.",
+      "description": "PLACEHOLDER",
+      "highlights": [],
+      "linkUrl": null,
+      "imageUrl": null,
+      "thumbUrl": null
+    }
+  ],
+  "team": [
+    {
+      "name": "Team member name",
+      "role": "Role title",
+      "bio": "A short bio goes here: what this person does at DeMenta and what they are good at.",
+      "photoUrl": null,
+      "socialLinks": null,
+      "placeholder": true,
+      "order": 0
+    },
+    {
+      "name": "Team member name",
+      "role": "Role title",
+      "bio": "A short bio goes here: what this person does at DeMenta and what they are good at.",
+      "photoUrl": null,
+      "socialLinks": null,
+      "placeholder": true,
+      "order": 1
+    },
+    {
+      "name": "Team member name",
+      "role": "Role title",
+      "bio": "A short bio goes here: what this person does at DeMenta and what they are good at.",
+      "photoUrl": null,
+      "socialLinks": null,
+      "placeholder": true,
+      "order": 2
+    },
+    {
+      "name": "Team member name",
+      "role": "Role title",
+      "bio": "A short bio goes here: what this person does at DeMenta and what they are good at.",
+      "photoUrl": null,
+      "socialLinks": null,
+      "placeholder": true,
+      "order": 3
+    }
+  ],
+  "settings": {
+    "tagline": "Practical technology for schools, businesses and communities in Uganda.",
+    "contact": {
+      "phone": "+256 700 000 000",
+      "whatsapp": "+256 700 000 000",
+      "email": "info@example.com",
+      "address": "Kampala, Uganda",
+      "hours": "Mon to Sat, 8:00 am to 6:00 pm"
+    },
+    "social": [
+      {
+        "label": "Facebook",
+        "href": "#"
+      },
+      {
+        "label": "X",
+        "href": "#"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "#"
+      }
+    ]
+  }
+}

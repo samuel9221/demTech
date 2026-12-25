@@ -1,0 +1,49 @@
+/* DeMenta design tokens. Brand colour comes from the logo (#262262). */
+:root {
+  --brand: #262262;
+  --brand-deep: #1a1747;
+  --primary: #2f5bea;
+  --primary-strong: #2449c4;
+  --accent: #6c95ff;
+  --tint: #e8edff;
+
+  --bg: #ffffff;
+  --bg-alt: #f3f5fd;
+  --text: #1a1b33;
+  --muted: #5b6078;
+  --line: #dde1f2;
+
+  --ok: #1b7f4b;
+  --warn: #8a5300;
+  --danger: #b3261e;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --step--1: clamp(0.85rem, 0.82rem + 0.12vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 2.9rem);
+  --step-4: clamp(2.4rem, 1.6rem + 3.6vw, 4.2rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+
+  --shadow-s: 0 1px 2px rgb(38 34 98 / 0.08);
+  --shadow-m: 0 14px 32px -16px rgb(38 34 98 / 0.35);
+
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --header-h: 4.25rem;
+}
