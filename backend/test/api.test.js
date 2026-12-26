@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 
 process.env.JWT_SECRET = 'test-secret-test-secret-test-secret-123';
 process.env.CLIENT_URL = 'http://localhost:5173';
+process.env.CLOUDINARY_URL = 'cloudinary://123456:topsecret@democloud';
 
 function model() {
   const rows = [];
@@ -147,4 +148,36 @@ test('stats endpoint counts content and unread messages', async () => {
 test('public content is cacheable, admin responses are not', async () => {
   assert.match((await call('/api/services')).headers.get('cache-control'), /max-age=30/);
   assert.equal((await call('/api/admin/services', { headers: { Authorization: `Bearer ${token}` } })).headers.get('cache-control'), null);
+});
+
+test('image upload goes to Cloudinary with a valid signature and returns an optimised link', async () => {
+  const realFetch = globalThis.fetch;
+  let seen;
+  globalThis.fetch = async (url, opts) => {
+    if (String(url).startsWith('https://api.cloudinary.com/')) {
+      seen = { url: String(url), form: opts.body };
+      return new Response(JSON.stringify({ secure_url: 'https://res.cloudinary.com/democloud/image/upload/v1/dementa/pic.png' }), { status: 200 });
+    }
+    return realFetch(url, opts);
+  };
+  try {
+    const form = new FormData();
+    form.append('image', new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' }), 'pic.png');
+    const res = await fetch(base + '/api/admin/upload', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: form });
+    assert.equal(res.status, 201);
+    const body = await res.json();
+    assert.equal(body.data.url, 'https://res.cloudinary.com/democloud/image/upload/f_auto,q_auto/v1/dementa/pic.png');
+    assert.equal(seen.url, 'https://api.cloudinary.com/v1_1/democloud/image/upload');
+    const ts = seen.form.get('timestamp');
+    const expected = crypto.createHash('sha1').update(`folder=dementa&timestamp=${ts}topsecret`).digest('hex');
+    assert.equal(seen.form.get('signature'), expected);
+    assert.equal(seen.form.get('api_key'), '123456');
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('upload rejects non-images', async () => {
+  const form = new FormData();
+  form.append('image', new Blob(['hello'], { type: 'text/plain' }), 'x.txt');
+  const res = await fetch(base + '/api/admin/upload', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: form });
+  assert.equal(res.status, 400);
 });

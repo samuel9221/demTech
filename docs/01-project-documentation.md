@@ -315,7 +315,7 @@ This combination has **no server to maintain**, scales automatically, and all ti
 4. ✅ **Backend** — Express app, Prisma schema/migrations, seed data, all API routes
 5. ✅ **Frontend pages** (all built: ✅ Home, ✅ About, ✅ Services, ✅ Products, ✅ Portfolio, ✅ Team, ✅ Contact)
 6. ✅ **Admin dashboard** — login, messages, CRUD for services/products/portfolio/team, site settings, password change; public site now loads all content from the database
-7. **Integrations** — contact form email notifications, image upload to Cloudinary
+7. ⏳ **Integrations** (Cloudinary uploads and awaited contact email are built; setup in docs/04-deployment-guide.md) — contact form email notifications, image upload to Cloudinary
 8. **Testing & polish** — responsiveness pass on real breakpoints, accessibility check, performance pass
 9. **Deployment guide** — step-by-step for Vercel + Render + Neon
 

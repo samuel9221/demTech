@@ -15,6 +15,8 @@ if (isProd && jwtSecret.length < 32) {
 
 export const env = {
   isProd,
+  isServerless: Boolean(process.env.VERCEL),
+  cloudinaryUrl: process.env.CLOUDINARY_URL || '',
   port: Number(process.env.PORT) || 5000,
   publicApiUrl: (process.env.PUBLIC_API_URL || `http://localhost:${Number(process.env.PORT) || 5000}`).replace(/\/$/, ''),
   jwtSecret,

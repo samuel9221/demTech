@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
+import { asyncHandler } from '../utils/asyncHandler.js';
 import { makeCrud } from '../utils/crud.js';
 import { serviceSchema, productSchema, portfolioSchema, teamSchema } from '../utils/schemas.js';
 import { authController } from '../controllers/auth.js';
@@ -81,7 +82,7 @@ export function buildRoutes(db, mailer) {
   admin.get('/contact', contact.list);
   admin.patch('/contact/:id', contact.update);
   admin.delete('/contact/:id', contact.remove);
-  admin.post('/upload', uploadImage, uploadResponse);
+  admin.post('/upload', uploadImage, asyncHandler(uploadResponse));
   router.use('/admin', admin);
 
   return router;

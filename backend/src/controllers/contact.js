@@ -22,9 +22,18 @@ export const contactController = (db, mailer) => ({
         message: input.message, type: input.type.toUpperCase(), productId: product?.id ?? null,
       },
     });
-    // Email must never block or fail the request: the message is already saved.
-    mailer?.sendContactNotification({ ...input, productName: product?.name })
-      .catch((err) => console.error('Contact email failed:', err.message));
+    // The message is already saved, so an email problem must never fail the request.
+    // We wait for the email (up to 8 seconds) because serverless hosting stops work once the reply is sent.
+    if (mailer) {
+      try {
+        await Promise.race([
+          mailer.sendContactNotification({ ...input, productName: product?.name }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('email timed out')), 8000)),
+        ]);
+      } catch (err) {
+        console.error('Contact email failed:', err.message);
+      }
+    }
     res.status(201).json({ success: true, data: { received: true, id: row.id } });
   }),
 
