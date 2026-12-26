@@ -9,10 +9,28 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-enum Role { ADMIN EDITOR }
-enum ProductStatus { LIVE BETA COMING_SOON }
-enum MessageType { GENERAL DEMO_REQUEST SUPPORT }
-enum MessageStatus { NEW READ ARCHIVED }
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum ProductStatus {
+  LIVE
+  BETA
+  COMING_SOON
+}
+
+enum MessageType {
+  GENERAL
+  DEMO_REQUEST
+  SUPPORT
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
 
 model User {
   id           String   @id @default(uuid())
